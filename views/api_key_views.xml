@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree view -->
+    <record id="view_api_key_tree" model="ir.ui.view">
+        <field name="name">api.key.tree</field>
+        <field name="model">api.key</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="key"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form view -->
+    <record id="view_api_key_form" model="ir.ui.view">
+        <field name="name">api.key.form</field>
+        <field name="model">api.key</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="key"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_api_key" model="ir.actions.act_window">
+        <field name="name">API Keys</field>
+        <field name="res_model">api.key</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu under Settings -->
+    <menuitem id="menu_api_key_root"
+              name="API Integration"
+              parent="base.menu_administration"
+              sequence="90"/>
+
+    <menuitem id="menu_api_keys"
+              name="API Keys"
+              parent="menu_api_key_root"
+              action="action_api_key"
+              sequence="10"/>
+</odoo>
